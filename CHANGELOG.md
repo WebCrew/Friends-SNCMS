@@ -1,3 +1,12 @@
+# 1.1.0 — Design panel (unreleased)
+
+- Per-theme color overrides, light/dark defaults, heading fonts, corner presets and isolated live preview.
+- Local day/night community logos, contrast hints and restore-defaults controls.
+- Optional fixed raster artwork slot for API-1 theme ZIPs; images are re-encoded and private paths stay blocked.
+- Administrator/CSRF validation, bilingual UI and regression coverage. Schema 3 unchanged.
+- Net-Twin.de credit in page metadata/footer. Commercial theme packages remain outside this repository.
+- Integration fixture account age now uses a relative timestamp so new-account spam checks do not expire with the calendar.
+
 # 1.0.0 — First Final
 
 - First public release, authorized by the owner after online testing.

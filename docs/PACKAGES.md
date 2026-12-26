@@ -4,7 +4,7 @@ Andreas Holzer · @WebCrew (GitHub) · Copyright © 2026 Andreas Holzer.
 
 ## ZIP layout
 
-An administrator uploads a ZIP of at most 5 MB with `manifest.json` at its root, **without an enclosing package directory**. At most 100 entries and 5 MB expanded content; at most 1 MB per file. Paths use lowercase letters, digits, hyphens and underscores; allowed file extensions: `json`, `php`, `css`, `md`, `txt`. No hidden paths, absolute paths, traversal, symlinks, encrypted entries, duplicate names or extreme compression ratios. File/directory entries are checked before writing. Existing package identifiers cannot be overwritten.
+An administrator uploads a ZIP of at most 5 MB with `manifest.json` at its root, **without an enclosing package directory**. At most 100 entries and 5 MB expanded content; at most 1 MB per file. Paths use lowercase letters, digits, hyphens and underscores; Theme packages may additionally contain a fixed root `artwork.png` raster slot (validated and re-encoded, still at most 1 MB). Other allowed file extensions: `json`, `php`, `css`, `md`, `txt`. No hidden paths, absolute paths, traversal, symlinks, encrypted entries, duplicate names or extreme compression ratios. File/directory entries are checked before writing. Existing package identifiers cannot be overwritten.
 
 Plugin manifest:
 
@@ -40,7 +40,7 @@ Theme manifest uses `"type": "themes"` and its own `id`, with root `style.css` i
 :root[data-mode="dark"] { --accent: #f2ac77; --soft: #453025; }
 ```
 
-Keep contrast, responsive layout, focus states and both appearance modes working.
+Optional manifest color defaults and the fixed raster artwork slot are documented in [Design panel](DESIGN.md). Themes need no remote fonts or scripts. Keep contrast, responsive layout, focus states and both appearance modes working.
 
 ## Trust and lifecycle
 

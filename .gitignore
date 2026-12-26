@@ -10,3 +10,7 @@
 .env
 .env.*
 
+
+# Commercial packages belong outside this public source tree.
+/Premium-Themes/
+/premium-themes/

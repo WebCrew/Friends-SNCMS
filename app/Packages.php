@@ -22,7 +22,8 @@ final class Packages
                     if ($os===\ZipArchive::OPSYS_UNIX && (($attr>>16)&0170000)!==0040000 && (($attr>>16)&0170000)!==0) throw new DomainException('Invalid directory attributes.');
                     continue;
                 }
-                if (!preg_match('~^(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:json|php|css|md|txt)$~D',$name)
+                $themeImage = $type === 'themes' && $name === 'artwork.png';
+                if ((!preg_match('~^(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:json|php|css|md|txt)$~D',$name) && !$themeImage)
                     || isset($files[strtolower($name)]) || ($stat['encryption_method']??0)!==0
                     || $stat['size']>1048576 || ($size+=$stat['size'])>5242880
                     || ($stat['size']>100000 && $stat['size']>max(1,$stat['comp_size'])*100)) throw new DomainException('Unsafe path, duplicate or oversized package entry.');
@@ -32,6 +33,12 @@ final class Packages
                 if ($type==='themes' && pathinfo($name,PATHINFO_EXTENSION)==='php') throw new DomainException('Themes contain CSS, never executable PHP.');
                 $bytes=$zip->getFromIndex($i,1048577);
                 if (!is_string($bytes) || strlen($bytes)!==$stat['size']) throw new DomainException('Unreadable package entry.');
+                if ($themeImage) {
+                    // A fixed raster-only slot; never serve arbitrary archive paths or SVG.
+                    $image = Media::image($bytes);
+                    $bytes = $image['data'];
+                    if (strlen($bytes)>1048576) throw new DomainException('Theme artwork exceeds one MB after decoding.');
+                }
                 if (str_ends_with($name,'.css') && preg_match('~url\s*\(|@import|@font-face|expression\s*\(|[<>]|javascript:~i',$bytes)) throw new DomainException('Theme CSS must not load external content or contain executable markup.');
                 $files[strtolower($name)]=['name'=>$name,'bytes'=>$bytes];
             }
@@ -42,6 +49,7 @@ final class Packages
                 || !is_string($manifest['version']??null) || !preg_match('/^[0-9][a-zA-Z0-9.+-]{0,29}$/D',$manifest['version'])
                 || !is_string($manifest['author']??null) || strlen($manifest['author'])>190
                 || !isset($files[$type==='plugins'?'plugin.php':'style.css'])) throw new DomainException('Invalid manifest or missing entry point.');
+            if ($type === 'themes') Design::validateManifest($manifest);
             return ['id'=>$manifest['id'],'manifest'=>$manifest,'files'=>$files];
         } finally { $zip->close(); }
     }

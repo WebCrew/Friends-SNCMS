@@ -1,14 +1,14 @@
 <?php
 /** Friends-SNCMS · Andreas Holzer @WebCrew (GitHub) · Copyright © 2026 Andreas Holzer. */
 use function Friends\e;
-$sections=['overview','site_settings','uploads','member_management','legal_pages','mail_settings','extensions','themes','voice_room','open_reports','audit'];
+$sections=['overview','site_settings','design','uploads','member_management','legal_pages','mail_settings','extensions','themes','voice_room','open_reports','audit'];
 $section=(string)($_GET['section']??'overview');
 if (!in_array($section,$sections,true)) $section='overview';
 $checkbox=static function(string $key,string $default='1') use($app,$label): void { ?>
  <label class="checkbox"><input type="checkbox" name="<?= e($key) ?>" <?= $app->setting($key,$default)==='1'?'checked':'' ?>><?= $label($key) ?></label>
 <?php };
 ?>
-<div class="section-heading"><div><span class="eyebrow">FRIENDS CONTROL ROOM</span><h1><?= $label('admin') ?></h1></div><span class="pill">v1.0.0</span></div>
+<div class="section-heading"><div><span class="eyebrow">FRIENDS CONTROL ROOM</span><h1><?= $label('admin') ?></h1></div><span class="pill">v1.1.0</span></div>
 <nav class="admin-nav" aria-label="<?= $label('admin_navigation') ?>"><?php foreach($sections as $item): ?><a class="<?= $section===$item?'selected':'' ?>" href="<?= e($app->url('admin',['section'=>$item])) ?>" <?= $section===$item?'aria-current="page"':'' ?>><?= $label($item) ?></a><?php endforeach ?></nav>
 <div class="section-heading"><h2><?= $label($section) ?></h2></div>
 <?php switch($section):
@@ -43,6 +43,7 @@ case 'legal_pages':
  <section class="card"><?php foreach($documents as $item): ?><div class="extension-row"><div><strong><?= e($item['title_'.$app->locale]) ?></strong><small><?= e($item['slug']) ?> · <?= $label($item['published']?'published':'draft') ?></small></div><div class="inline-form"><a class="button soft" href="<?= e($app->url('admin',['section'=>$section,'edit'=>$item['id']])) ?>"><?= $label('edit') ?></a><?php if($item['published']): ?><a class="text-link" href="<?= e($app->url('static',['slug'=>$item['slug']])) ?>"><?= $label('view_page') ?></a><form method="post"><?php $form('document_delete',(int)$item['id']) ?><button class="text-button"><?= $label('unpublish') ?></button></form><?php endif ?></div></div><?php endforeach ?><a class="text-link" href="<?= e($app->url('admin',['section'=>$section])) ?>"><?= $label('new_page') ?> +</a></section>
 <?php break;
 case 'mail_settings': require __DIR__.'/admin-mail.php'; break;
+case 'design': require __DIR__.'/admin-design.php'; break;
 case 'extensions': case 'themes':
  $type=$section==='extensions'?'plugins':'themes'; ?>
  <section class="card"><h3><?= $label('package_upload') ?></h3><p><?= $label('package_help') ?></p><form method="post" enctype="multipart/form-data" class="stack"><?php $form('package_install') ?><input type="hidden" name="type" value="<?= $type ?>"><label><?= $label('package_zip') ?><input type="file" name="package" accept=".zip" required></label><label><?= $label('current_password') ?><input type="password" name="current_password" autocomplete="current-password" required></label><label class="checkbox"><input type="checkbox" name="trust_package" required><?= $label('package_trust') ?></label><button class="button"><?= $label('install_package') ?></button></form></section>

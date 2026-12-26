@@ -99,11 +99,12 @@ final class Features
             foreach ($old as $id) (new Media($app))->remove($app->db->all('SELECT * FROM f_media WHERE id=?',[$id]));
             return true;
         }
-        $adminActions=['voice_settings','admin_uploads','admin_member','document_save','document_delete','mail_settings','mail_test','newsletter_create','newsletter_send','newsletter_cancel','package_install','theme_toggle'];
+        $adminActions=['design_save','design_reset','voice_settings','admin_uploads','admin_member','document_save','document_delete','mail_settings','mail_test','newsletter_create','newsletter_send','newsletter_cancel','package_install','theme_toggle'];
         if (!in_array($action,$adminActions,true)) return false;
         $app->needAdmin();
         $id=(int)($_POST['id']??0);
         switch ($action) {
+            case 'design_save': case 'design_reset': (new Design($app))->save($action === 'design_reset'); break;
             case 'voice_settings': VoiceSetup::save($app); break;
             case 'admin_uploads':
                 $mb=filter_var($_POST['upload_mb']??5,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>intdiv(PHP_INT_MAX,1048576)]]);
