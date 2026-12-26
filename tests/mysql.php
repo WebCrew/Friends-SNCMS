@@ -7,7 +7,7 @@ $directory=sys_get_temp_dir().'/friends-mysql-'.bin2hex(random_bytes(6));
 mkdir($directory,0700);
 putenv('FRIENDS_CONFIG='.$directory.'/config.php');
 require dirname(__DIR__).'/app/bootstrap.php';
-use Friends\{App,Db,Features};
+use Friends\{App,Db,Features,Design};
 $config=['dsn'=>'mysql:host=127.0.0.1;port=3306;dbname=friends_ci;charset=utf8mb4','user'=>'friends_ci','password'=>'disposable-ci-only'];
 $db=new Db($config);
 $count=0;
@@ -27,6 +27,14 @@ try {
     $_POST=['upload_mb'=>64,'upload_daily_mb'=>100,'post_attachments'=>8,'feed_images'=>1,'feed_files'=>1,'link_previews'=>1];
     $app->act('admin_uploads');
     $assert($app->setting('upload_mb')==='64'&&$app->setting('post_attachments')==='8','upload settings persist');
+    $design=new Design($app);
+    $_POST=['design_theme'=>'ember','design_enabled'=>'1','colors'=>$design->defaults()['palettes'],'design_font'=>'serif','design_mode'=>'dark','design_radius'=>'8'];
+    $_POST['colors']['dark']['accent']='#ddaa77'; $app->act('design_save');
+    $assert((new Design(new App()))->values()['palettes']['dark']['accent']==='#ddaa77','design JSON round trip on MySQL 5.7');
+    $before=$app->setting('design.ember'); $_POST['colors']['dark']['accent']='invalid';
+    try{$app->act('design_save');throw new RuntimeException('Invalid design accepted');}catch(DomainException){$assert($app->setting('design.ember')===$before,'invalid design cannot overwrite saved values');}
+    $_POST=['design_theme'=>'ember']; $app->act('design_reset');
+    $assert($design->css()==='','design reset on MySQL 5.7');
     $_POST=['body'=>'MySQL emoji test 😀','visibility'=>'members'];$app->act('post');
     $id=(int)$db->value('SELECT MAX(id) FROM f_posts');
     $assert($db->value('SELECT body FROM f_posts WHERE id=?',[$id])==='MySQL emoji test 😀','utf8mb4 post round trip');
@@ -35,6 +43,7 @@ try {
     $_SESSION['user_id']=2;$member=new App();
     try{$member->visiblePost($private);throw new RuntimeException('Private post exposed');}catch(DomainException){$assert(true,'private post denied to another member');}
     try{$member->act('admin_uploads');throw new RuntimeException('Member admin access');}catch(DomainException){$assert(true,'member settings access denied');}
+    try{$member->act('design_reset');throw new RuntimeException('Member design access');}catch(DomainException){$assert(true,'member design access denied on MySQL 5.7');}
     $db->query('INSERT INTO f_friendships (low_id,high_id,requester_id,status) VALUES (1,2,1,?)',['accepted']);
     $assert($member->friends(1,2),'accepted friendship query');
     $db->query('INSERT INTO f_comments (post_id,user_id,body,created_at) VALUES (?,?,?,?)',[$id,2,'CI comment',gmdate('Y-m-d H:i:s')]);

@@ -26,7 +26,7 @@ Create `plugins/my-plugin/manifest.json` with `name`, `version`, `api: 1`, `auth
 
 Events currently available: `feed.before` (render slot), `user.created` (new user ID), `post.created` (new post ID). `plugins/welcome/` is the executable example. Plugins run trusted PHP with application privileges. Administrator ZIP upload installs disabled after password/trust confirmation and archive validation; enabling uploaded PHP requires renewed trust. There is no code sandbox. Plugin output must escape its own dynamic text. See [package format](PACKAGES.md).
 
-Bundled palettes live in `public/assets/tokens.css`. Uploaded CSS themes are served through the active-theme route and share the core view layer; executable templates and external resource loading are not accepted.
+Bundled palettes live in `public/assets/tokens.css`. Uploaded CSS themes are served through the active-theme route and share the core view layer; executable templates and external resource loading are not accepted. `Design` validates per-theme palettes, emits color-only overrides after theme CSS and serves fixed local raster artwork/logo slots. The editor uses the existing settings table without DDL. See [Design panel](DESIGN.md).
 
 ## Security and data rules
 

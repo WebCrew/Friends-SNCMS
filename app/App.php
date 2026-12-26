@@ -92,6 +92,7 @@ final class App
         if ($this->route==='media') { (new Media($this))->serve(); return; }
         if ($this->route==='link_preview') { (new Features($this))->previewApi(); return; }
         if ($this->route==='theme_css') { $this->themeCss(); return; }
+        if ($this->route==='theme_asset') { (new Design($this))->serveAsset(); return; }
         if ($this->route==='voice_api') { (new VoiceRoom($this))->serve(); return; }
         if (in_array($this->route,['chat_api','chat_media'],true)) { (new Chat($this))->serve(); return; }
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -318,6 +319,7 @@ final class App
         if (!isset($items[$theme]) || $this->setting('theme.'.$theme,'1')!=='1') return;
         $path=FRIENDS_ROOT.'/themes/'.$theme.'/style.css';
         if (is_file($path)) readfile($path);
+        echo (new Design($this))->css();
     }
     public function view(string $view, array $data = []): void
     {

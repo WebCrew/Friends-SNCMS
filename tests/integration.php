@@ -12,7 +12,7 @@ $db=new Db($config); $db->migrate();
 foreach(['secret'=>bin2hex(random_bytes(32)),'site_name'=>'Friends test','registration'=>'1','plugin.welcome'=>'1','theme'=>'friends'] as $key=>$value) $db->query('INSERT INTO f_settings (name,value) VALUES (?,?)',[$key,$value]);
 file_put_contents(FRIENDS_CONFIG,'<?php return '.var_export($config,true).';');
 $password=password_hash('A strong test password!',PASSWORD_DEFAULT);
-foreach(['alice','bob','eve'] as $i=>$name) $db->query('INSERT INTO f_users (username,email,password,name,bio,role,created_at) VALUES (?,?,?,?,?,?,?)',[$name,$name.'@example.test',$password,ucfirst($name),'',$i===0?'admin':'member','2026-10-17 10:00:00']);
+foreach(['alice','bob','eve'] as $i=>$name) $db->query('INSERT INTO f_users (username,email,password,name,bio,role,created_at) VALUES (?,?,?,?,?,?,?)',[$name,$name.'@example.test',$password,ucfirst($name),'',$i===0?'admin':'member',gmdate('Y-m-d H:i:s',time()-3600)]);
 $binding=hash('sha256',(string)$db->value("SELECT value FROM f_settings WHERE name='secret'"));
 $_SESSION=['user_id'=>1,'locale'=>'de','installation'=>$binding]; $_GET=['r'=>'feed']; $_SERVER['REMOTE_ADDR']='127.0.0.1';
 $app=new App(); $count=0;

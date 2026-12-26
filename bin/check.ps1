@@ -55,6 +55,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Account email checks failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Refinement checks failed.' }
 & $phpExe @phpArguments (Join-Path $projectRoot 'tests/automatic-links.php')
 if ($LASTEXITCODE -ne 0) { throw 'Automatic-link checks failed.' }
+& $phpExe @phpArguments (Join-Path $projectRoot 'tests/design.php')
+if ($LASTEXITCODE -ne 0) { throw 'Design checks failed.' }
 & $nodeExe (Join-Path $projectRoot 'tests/automatic-links.mjs')
 if ($LASTEXITCODE -ne 0) { throw 'Browser URL extraction checks failed.' }
 Write-Host "Baseline passed: $phpCount PHP files, $jsCount JavaScript files, isolated SQLite integration suite."

@@ -33,7 +33,7 @@ case 'login': case 'register': ?>
  <label><?= $label('password') ?><input type="password" name="password" required <?= $view==='register'?'minlength="12" maxlength="72" autocomplete="new-password"':'autocomplete="current-password"' ?>></label><?php if($view==='register') echo Friends\AntiSpam::fields($app) ?><button class="button"><?= $label($view) ?> →</button></form><?php if($view==='login'): ?><p><a href="<?= e($app->url('forgot')) ?>"><?= $label('forgot') ?></a> · <a href="<?= e($app->url('verify')) ?>"><?= $label('resend_verification') ?></a></p><?php endif ?><p class="auth-switch"><?= $label($view==='login'?'no_account':'have_account') ?> <a href="<?= e($app->url($view==='login'?'register':'login')) ?>"><?= $label($view==='login'?'register':'login') ?></a></p></div></section>
 <?php break;
 case 'feed':
- $app->extensions->emit('feed.before'); ?><div class="section-heading"><h2><?= $label('feed') ?></h2><span><?= $label('latest') ?></span></div><?php require __DIR__.'/posts.php'; break;
+ if ($design->artwork()): ?><section class="theme-art-card"><img src="<?= e($app->url('theme_asset',['slot'=>'artwork'])) ?>" alt=""><span class="eyebrow"><?= e($app->setting('site_name','FRIENDS COMMUNITY')) ?></span><h1><?= $label('welcome') ?></h1><p><?= $label('welcome_text') ?></p></section><?php else: $app->extensions->emit('feed.before'); endif; ?><div class="section-heading"><h2><?= $label('feed') ?></h2><span><?= $label('latest') ?></span></div><?php require __DIR__.'/posts.php'; break;
 case 'profile': ?>
  <?php require __DIR__.'/profile-about.php'; ?>
  <?php require __DIR__.'/posts.php'; break;

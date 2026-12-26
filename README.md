@@ -2,9 +2,9 @@
 
 **A free Open Source Social Network System.**
 
-Created by **Andreas Holzer · [@WebCrew](https://github.com/WebCrew)**. Free to use, modify and redistribute under the [MIT license](LICENSE).
+Created by **Andreas Holzer · [@WebCrew](https://github.com/WebCrew) · [Net-Twin.de](https://net-twin.de)**. Free to use, modify and redistribute under the [MIT license](LICENSE).
 
-**Version 1.0.0 · First public Final release** · PHP 8.4 · MySQL 5.7 target · English / Deutsch
+**Development: 1.1.0 · Latest published release: 1.0.0** · PHP 8.4 · MySQL 5.7 target · English / Deutsch
 
 [![Support Friends-SNCMS on Ko-fi](docs/images/support-ko-fi.svg)](https://ko-fi.com/A0A66XI3A)
 
@@ -23,6 +23,7 @@ A compact, understandable community foundation with a responsive flat interface,
 - Feed with emoji picker, images/files, automatic link cards, comments, likes, search, reporting and audience controls.
 - Friendship requests, private text/emoji chat, recorded voice messages and a shared live microphone room for six simultaneous speakers.
 - Groups and pages with their own logos/covers, membership/following and notifications.
+- [Design panel](docs/DESIGN.md) with separate day/night palettes, local logos, live color preview and per-theme reset.
 - Clear administration navigation, member editing, moderation, spam controls and configurable upload size/attachment count.
 - Bilingual static/legal pages, mail/SMTP configuration, contact form and opt-in newsletter.
 - Integrated plugin hooks and installable original ZIP packages; CSS themes and DE/EN interface dictionaries.

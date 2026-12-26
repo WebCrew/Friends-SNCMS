@@ -31,7 +31,7 @@ jobs:
           php -l index.php
           php -l install.php
           find public tests -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
-          for suite in integration voice-room features hosting installer-errors account-mail refinements automatic-links; do
+          for suite in integration voice-room features hosting installer-errors account-mail refinements automatic-links design; do
             php "tests/$suite.php"
           done
           node tests/automatic-links.mjs
